@@ -46,7 +46,7 @@ namespace PagedAsyncSourceSkipTokenSample {
         };
 
         public static string GetSubject() {
-            return Subjects[rnd.Next(Subjects.Length - 1)];
+            return Subjects[rnd.Next(Subjects.Length)];
         }
 
         public static string GetFrom() {

@@ -7,13 +7,14 @@ using System.Threading.Tasks;
 namespace PagedAsyncSourceSkipTokenSample {
     public static class IssuesService {
         #region helpers
-        static object SyncObject = new object();
         static Lazy<IssueData[]> AllIssues = new Lazy<IssueData[]>(() => {
             var date = DateTime.Today;
             var rnd = new Random(0);
             return Enumerable.Range(0, 100000)
                 .Select(i => {
-                    date = date.AddSeconds(-rnd.Next(20 * 60));
+                    // The skip token stores only the Created value, so this value should be unique.
+                    // Otherwise, rows with equal values can be lost at a page boundary.
+                    date = date.AddSeconds(-rnd.Next(1, 20 * 60));
                     return new IssueData(
                         subject: OutlookDataGenerator.GetSubject(),
                         user: OutlookDataGenerator.GetFrom(),
