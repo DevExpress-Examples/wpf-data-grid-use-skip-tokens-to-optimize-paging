@@ -9,13 +9,13 @@ Namespace PagedAsyncSourceSkipTokenSample
     Public Module IssuesService
 
 #Region "helpers"
-        Private SyncObject As Object = New Object()
-
         Private AllIssues As System.Lazy(Of PagedAsyncSourceSkipTokenSample.IssueData()) = New System.Lazy(Of PagedAsyncSourceSkipTokenSample.IssueData())(Function()
             Dim [date] = System.DateTime.Today
             Dim rnd = New System.Random(0)
             Return System.Linq.Enumerable.Range(0, 100000).[Select](Function(i)
-                [date] = [date].AddSeconds(-rnd.[Next](20 * 60))
+                ' The skip token stores only the Created value, so this value should be unique.
+                ' Otherwise, rows with equal values can be lost at a page boundary.
+                [date] = [date].AddSeconds(-rnd.[Next](1, 20 * 60))
                 Return New PagedAsyncSourceSkipTokenSample.IssueData(subject:=PagedAsyncSourceSkipTokenSample.OutlookDataGenerator.GetSubject(), user:=PagedAsyncSourceSkipTokenSample.OutlookDataGenerator.GetFrom(), created:=[date], votes:=rnd.[Next](100), priority:=PagedAsyncSourceSkipTokenSample.OutlookDataGenerator.GetPriority())
             End Function).ToArray()
         End Function)

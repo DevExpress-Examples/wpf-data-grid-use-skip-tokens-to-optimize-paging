@@ -11,7 +11,7 @@ Namespace PagedAsyncSourceSkipTokenSample
         Private ReadOnly Users As String() = New String() {"Peter Dolan", "Ryan Fischer", "Richard Fisher", "Tom Hamlett", "Mark Hamilton", "Steve Lee", "Jimmy Lewis", "Jeffrey W McClain", "Andrew Miller", "Dave Murrel", "Bert Parkins", "Mike Roller", "Ray Shipman", "Paul Bailey", "Brad Barnes", "Carl Lucas", "Jerry Campbell"}
 
         Public Function GetSubject() As String
-            Return Subjects(rnd.Next(Subjects.Length - 1))
+            Return Subjects(rnd.Next(Subjects.Length))
         End Function
 
         Public Function GetFrom() As String
